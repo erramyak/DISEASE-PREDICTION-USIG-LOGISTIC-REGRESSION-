@@ -1,0 +1,26 @@
+X_train:    age  Bloodpresure
+7   60           160
+2   45           140
+9   28           122
+4   35           135
+3   50           150
+6   55           155
+X_test:    age  Bloodpresure
+8   42           138
+1   30           125
+5   40           145
+0   25           120
+y_train: 7    1
+2    1
+9    0
+4    0
+3    1
+6    1
+Name: Disease, dtype: int64
+y_test: 8    1
+1    0
+5    1
+0    0
+Name: Disease, dtype: int64
+Predictions: [1 0 1 0]
+Accuracy: 1.0
