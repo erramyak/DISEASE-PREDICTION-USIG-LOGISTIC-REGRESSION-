@@ -1,0 +1,31 @@
+# disease prediction
+data={"age":[25,30,45,50,35,40,55,60,42,28],
+      "Bloodpressure":[120,125,140,150,135,145,155,160,138,122],
+      "Disease":[0,0,1,1,0,1,1,1,1,0]}
+df = pd.DataFrame(data)
+x=df[['age','Bloodpressure']]
+y=df['Disease']
+X_train, X_test, y_train, y_test = train_test_split(x, y, test_size=0.4, random_state=42)
+print("X_train:", X_train)
+print("X_test:", X_test)
+print("y_train:", y_train)
+print("y_test:", y_test)
+
+# Step 4: Logistic Regression Model
+log_reg = LogisticRegression()
+log_reg.fit(X_train, y_train)
+
+# Step 5: Predictions
+y_pred = log_reg.predict(X_test)
+
+# Step 6: Accuracy
+accuracy = accuracy_score(y_test, y_pred)
+print("Predictions:", y_pred)
+print("Accuracy:", accuracy)
+
+# Step 7: Confusion Matrix
+cm = confusion_matrix(y_test, y_pred, labels=log_reg.classes_)
+disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=log_reg.classes_)
+plt.title("Confusion Matrix - Disease")
+disp.plot()
+plt.show()
